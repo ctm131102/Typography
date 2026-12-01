@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FREE 3D PEN — Typography Showcase</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --text: #f4f4f0;
+      --accent: #ff4d00;
+      --muted: #777777;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.2;
+      overflow-x: hidden;
+      padding: 4vw;
+    }
+
+    /* 상단 메타 정보 */
+    header {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #333;
+      padding-bottom: 1rem;
+      margin-bottom: 4rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* 메인 거대 타이포그래피 */
+    .hero-title {
+      font-size: clamp(4rem, 15vw, 14rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.88;
+      text-transform: uppercase;
+      margin-bottom: 4rem;
+    }
+
+    .hero-title span {
+      display: block;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .hero-title span:hover {
+      color: var(--accent);
+      transform: translateX(15px);
+    }
+
+    .hero-title .serif {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      text-transform: lowercase;
+      color: var(--accent);
+    }
+
+    /* 본문 에세이 영역 */
+    .essay-container {
+      max-width: 1100px;
+      margin: 6rem 0;
+    }
+
+    .essay-text {
+      font-size: clamp(1.6rem, 3.8vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .highlight {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 6px;
+    }
+
+    .grammar-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #222;
+      color: var(--accent);
+      padding: 0.2em 0.5em;
+      border-radius: 4px;
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+
+    /* 스펙 그리드 */
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      border-top: 2px solid var(--text);
+      border-bottom: 2px solid var(--text);
+      padding: 3rem 0;
+      margin: 5rem 0;
+    }
+
+    .spec-item h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .spec-item p {
+      font-size: 2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    /* 인터랙티브 버튼 */
+    .cta-section {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    button {
+      background: var(--text);
+      color: var(--bg);
+      border: none;
+      padding: 1.2rem 2.5rem;
+      font-size: 1.2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      background: var(--accent);
+      color: var(--text);
+      transform: scale(1.03);
+    }
+
+    #status-msg {
+      font-size: 1.1rem;
+      color: var(--accent);
+      font-weight: 700;
+      min-height: 1.5rem;
+    }
+
+    footer {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>Lesson 6 — Think & Write</div>
+    <div>Sanago Fan Edition</div>
+  </header>
+
+  <main>
+    <h1 class="hero-title">
+      <span>Free</span>
+      <span class="serif">giveaway</span>
+      <span>3D Pen.</span>
+    </h1>
+
+    <section class="essay-container">
+      <p class="essay-text">
+        I want <span class="highlight">to give away</span><span class="grammar-tag">to-inf</span> my 3D pen. 
+        I bought it at an online shop last year. 
+        I am a big fan of <span class="highlight">Sanago</span>, and I recently bought a 
+        <span class="highlight">New Sanago Pen</span>, so I don't need my old one anymore. 
+        The size is small, and the color is white. 
+        It is very light and easy <span class="highlight">to use</span><span class="grammar-tag">to-inf</span>. 
+        I think <span class="highlight">(that) it is great</span><span class="grammar-tag">that-clause</span> for beginners who want <span class="highlight">to make</span> cool 3D art.
+      </p>
+    </section>
+
+    <section class="specs">
+      <div class="spec-item">
+        <h3>Item</h3>
+        <p>3D Pen</p>
+      </div>
+      <div class="spec-item">
+        <h3>Color & Size</h3>
+        <p>White / Small</p>
+      </div>
+      <div class="spec-item">
+        <h3>Origin</h3>
+        <p>Online Shop</p>
+      </div>
+      <div class="spec-item">
+        <h3>Reason</h3>
+        <p>Upgraded to Sanago</p>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <button onclick="claimPen()">I Want This 3D Pen →</button>
+      <div id="status-msg"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div>Checklist: Specific Details ✓ | to-infinitive ✓ | that-clause ✓</div>
+    <div>Hosted on GitHub Pages</div>
+  </footer>
+
+  <script>
+    function claimPen() {
+      const msg = document.getElementById('status-msg');
+      msg.textContent = "Awesome! Ready to start your 3D pen journey like Sanago.";
+    }
+  </script>
+
+</body>
+</html>
