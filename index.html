@@ -3,18 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FREE 3D PEN — Typography Showcase</title>
+  <title>FREE 3D PEN — Kinetic Typography</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Inter:wght@400;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link href="https://googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #0f0f0f;
-      --text: #f4f4f0;
-      --accent: #ff4d00;
-      --muted: #777777;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -22,221 +15,364 @@
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      line-height: 1.2;
-      overflow-x: hidden;
-      padding: 4vw;
-    }
-
-    /* 상단 메타 정보 */
-    header {
-      display: flex;
-      justify-content: space-between;
-      border-bottom: 1px solid #333;
-      padding-bottom: 1rem;
-      margin-bottom: 4rem;
-      font-size: 0.85rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    /* 메인 거대 타이포그래피 */
-    .hero-title {
-      font-size: clamp(4rem, 15vw, 14rem);
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      line-height: 0.88;
-      text-transform: uppercase;
-      margin-bottom: 4rem;
-    }
-
-    .hero-title span {
-      display: block;
-      transition: transform 0.3s ease, color 0.3s ease;
-    }
-
-    .hero-title span:hover {
-      color: var(--accent);
-      transform: translateX(15px);
-    }
-
-    .hero-title .serif {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-weight: 700;
-      text-transform: lowercase;
-      color: var(--accent);
-    }
-
-    /* 본문 에세이 영역 */
-    .essay-container {
-      max-width: 1100px;
-      margin: 6rem 0;
-    }
-
-    .essay-text {
-      font-size: clamp(1.6rem, 3.8vw, 3.2rem);
-      font-weight: 700;
-      line-height: 1.35;
-      letter-spacing: -0.02em;
-    }
-
-    .highlight {
-      color: var(--accent);
-      text-decoration: underline;
-      text-decoration-thickness: 3px;
-      text-underline-offset: 6px;
-    }
-
-    .grammar-tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      background: #222;
-      color: var(--accent);
-      padding: 0.2em 0.5em;
-      border-radius: 4px;
-      vertical-align: middle;
-      margin-left: 4px;
-    }
-
-    /* 스펙 그리드 */
-    .specs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 2rem;
-      border-top: 2px solid var(--text);
-      border-bottom: 2px solid var(--text);
-      padding: 3rem 0;
-      margin: 5rem 0;
-    }
-
-    .spec-item h3 {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-    }
-
-    .spec-item p {
-      font-size: 2rem;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-
-    /* 인터랙티브 버튼 */
-    .cta-section {
+      background-color: #111111;
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      height: 100vh;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 1.5rem;
-      margin-bottom: 4rem;
+      justify-content: center;
+      align-items: center;
+      user-select: none;
+      transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s ease;
     }
 
-    button {
-      background: var(--text);
-      color: var(--bg);
-      border: none;
-      padding: 1.2rem 2.5rem;
-      font-size: 1.2rem;
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 6px;
+      background: #ff4d00;
+      width: 0%;
+      transition: width 0.3s ease;
+      z-index: 100;
+    }
+
+    #stage {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .typo-line {
+      font-size: clamp(2rem, 6.2vw, 5.8rem);
       font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.28em;
+      max-width: 1150px;
+    }
+
+    .word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(60px) scale(0.7);
+      animation: popIn 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .word.accent {
+      color: #ff4d00;
+    }
+
+    .word.outline {
+      color: transparent;
+      -webkit-text-stroke: 2px currentColor;
+    }
+
+    .sub-caption {
+      margin-top: 1.6rem;
+      font-size: clamp(0.95rem, 1.8vw, 1.35rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      opacity: 0;
+      animation: fadeSlideUp 0.5s ease 0.35s forwards;
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: translateY(70px) scale(0.6) rotate(-4deg);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(-8px) scale(1.06) rotate(1deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes slideLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(120px) skewX(-10deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) skewX(0deg);
+      }
+    }
+
+    @keyframes zoomImpact {
+      0% {
+        opacity: 0;
+        transform: scale(2.4);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 0.7;
+        transform: translateY(0);
+      }
+    }
+
+    .exit {
+      animation: stageOut 0.35s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards !important;
+    }
+
+    @keyframes stageOut {
+      to {
+        opacity: 0;
+        transform: scale(0.85) translateY(-40px);
+      }
+    }
+
+    .full-script-box {
+      max-width: 900px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      padding: 2.5rem 3rem;
+      border-radius: 20px;
+      animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .full-script-box h2 {
+      font-size: 1.6rem;
+      color: #ff4d00;
+      margin-bottom: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .full-script-box p {
+      font-size: clamp(1.05rem, 1.8vw, 1.38rem);
+      line-height: 1.7;
+      font-weight: 700;
+    }
+
+    .controls {
+      position: fixed;
+      bottom: 24px;
+      display: flex;
+      gap: 12px;
+      z-index: 100;
+    }
+
+    .controls button {
+      background: rgba(255, 255, 255, 0.12);
+      color: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       cursor: pointer;
-      transition: all 0.2s ease;
+      backdrop-filter: blur(8px);
+      transition: transform 0.15s ease, background 0.2s ease;
     }
 
-    button:hover {
-      background: var(--accent);
-      color: var(--text);
-      transform: scale(1.03);
-    }
-
-    #status-msg {
-      font-size: 1.1rem;
-      color: var(--accent);
-      font-weight: 700;
-      min-height: 1.5rem;
-    }
-
-    footer {
-      font-size: 0.85rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
+    .controls button:hover {
+      background: #ff4d00;
+      color: #ffffff;
+      border-color: #ff4d00;
+      transform: scale(1.05);
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div>Lesson 6 — Think & Write</div>
-    <div>Sanago Fan Edition</div>
-  </header>
+  <div class="progress-bar" id="progress"></div>
+  <div id="stage"></div>
 
-  <main>
-    <h1 class="hero-title">
-      <span>Free</span>
-      <span class="serif">giveaway</span>
-      <span>3D Pen.</span>
-    </h1>
-
-    <section class="essay-container">
-      <p class="essay-text">
-        I want <span class="highlight">to give away</span><span class="grammar-tag">to-inf</span> my 3D pen. 
-        I bought it at an online shop last year. 
-        I am a big fan of <span class="highlight">Sanago</span>, and I recently bought a 
-        <span class="highlight">New Sanago Pen</span>, so I don't need my old one anymore. 
-        The size is small, and the color is white. 
-        It is very light and easy <span class="highlight">to use</span><span class="grammar-tag">to-inf</span>. 
-        I think <span class="highlight">(that) it is great</span><span class="grammar-tag">that-clause</span> for beginners who want <span class="highlight">to make</span> cool 3D art.
-      </p>
-    </section>
-
-    <section class="specs">
-      <div class="spec-item">
-        <h3>Item</h3>
-        <p>3D Pen</p>
-      </div>
-      <div class="spec-item">
-        <h3>Color & Size</h3>
-        <p>White / Small</p>
-      </div>
-      <div class="spec-item">
-        <h3>Origin</h3>
-        <p>Online Shop</p>
-      </div>
-      <div class="spec-item">
-        <h3>Reason</h3>
-        <p>Upgraded to Sanago</p>
-      </div>
-    </section>
-
-    <section class="cta-section">
-      <button onclick="claimPen()">I Want This 3D Pen →</button>
-      <div id="status-msg"></div>
-    </section>
-  </main>
-
-  <footer>
-    <div>Checklist: Specific Details ✓ | to-infinitive ✓ | that-clause ✓</div>
-    <div>Hosted on GitHub Pages</div>
-  </footer>
+  <div class="controls">
+    <button onclick="prevScene()">◀ Prev</button>
+    <button onclick="togglePlay()" id="playBtn">❚❚ Pause</button>
+    <button onclick="nextScene()">Next ▶</button>
+    <button onclick="restart()">↻ Replay</button>
+  </div>
 
   <script>
-    function claimPen() {
-      const msg = document.getElementById('status-msg');
-      msg.textContent = "Awesome! Ready to start your 3D pen journey like Sanago.";
-    }
-  </script>
+    const scenes = [
+      {
+        bg: "#111111",
+        color: "#ffffff",
+        anim: "zoomImpact",
+        words: [
+          { text: "FREE", class: "accent" },
+          { text: "3D", class: "" },
+          { text: "PEN", class: "outline" }
+        ],
+        sub: "Lesson 6 — Think & Write",
+        duration: 2100
+      },
+      {
+        bg: "#f4f4f0",
+        color: "#111111",
+        anim: "popIn",
+        words: [
+          { text: "I", class: "" },
+          { text: "want", class: "" },
+          { text: "to give away", class: "accent" },
+          { text: "my 3D pen.", class: "" }
+        ],
+        sub: "What I want to share",
+        duration: 2500
+      },
+      {
+        bg: "#111111",
+        color: "#ffffff",
+        anim: "slideLeft",
+        words: [
+          { text: "My parents", class: "" },
+          { text: "gave it to me", class: "" },
+          { text: "as a", class: "" },
+          { text: "BIRTHDAY PRESENT", class: "accent" },
+          { text: "last year.", class: "" }
+        ],
+        sub: "When and how I got it",
+        duration: 2800
+      },
+      {
+        bg: "#ff4d00",
+        color: "#ffffff",
+        anim: "zoomImpact",
+        words: [
+          { text: "I AM A", class: "" },
+          { text: "HUGE FAN", class: "" },
+          { text: "OF SANAGO!", class: "" }
+        ],
+        sub: "My favorite 3D pen creator",
+        duration: 2300
+      },
+      {
+        bg: "#111111",
+        color: "#ffffff",
+        anim: "popIn",
+        words: [
+          { text: "I recently got a", class: "" },
+          { text: "NEW SANAGO PEN,", class: "accent" },
+          { text: "so I don't need my old one anymore.", class: "" }
+        ],
+        sub: "Why I am giving it away",
+        duration: 3100
+      },
+      {
+        bg: "#f4f4f0",
+        color: "#111111",
+        anim: "slideLeft",
+        words: [
+          { text: "SIZE:", class: "accent" },
+          { text: "SMALL", class: "" },
+          { text: "/", class: "accent" },
+          { text: "COLOR:", class: "accent" },
+          { text: "WHITE", class: "" }
+        ],
+        sub: "Details about the item",
+        duration: 2400
+      },
+      {
+        bg: "#111111",
+        color: "#ffffff",
+        anim: "popIn",
+        words: [
+          { text: "It is very", class: "" },
+          { text: "LIGHT,", class: "accent" },
+          { text: "SMOOTH,", class: "accent" },
+          { text: "and", class: "" },
+          { text: "EASY TO USE.", class: "accent" }
+        ],
+        sub: "More information (to-infinitive)",
+        duration: 2600
+      },
+      {
+        bg: "#f4f4f0",
+        color: "#111111",
+        anim: "slideLeft",
+        words: [
+          { text: "Comes with", class: "" },
+          { text: "COLORFUL FILAMENTS", class: "accent" },
+          { text: "to make cool shapes!", class: "" }
+        ],
+        sub: "Bonus items included",
+        duration: 2700
+      },
+      {
+        bg: "#18181b",
+        color: "#ffffff",
+        anim: "popIn",
+        words: [
+          { text: "I think (that)", class: "accent" },
+          { text: "it is a", class: "" },
+          { text: "WONDERFUL GIFT", class: "accent" },
+          { text: "for beginners!", class: "" }
+        ],
+        sub: "Who should get this (that-clause)",
+        duration: 2800
+      },
+      {
+        bg: "#111111",
+        color: "#ffffff",
+        isFinal: true,
+        duration: 999999
+      }
+    ];
 
-</body>
-</html>
+    let current = 0;
+    let isPlaying = true;
+    let timer = null;
+
+    const stage = document.getElementById("stage");
+    const progress = document.getElementById("progress");
+    const playBtn = document.getElementById("playBtn");
+
+    function renderScene(index) {
+      clearTimeout(timer);
+      const scene = scenes[index];
+      document.body.style.backgroundColor = scene.bg;
+      document.body.style.color = scene.color;
+      progress.style.width = `${((index + 1) / scenes.length) * 100}%`;
+
+      if (scene.isFinal) {
+        stage.innerHTML = `
+          <div class="full-script-box">
+            <h2>Free 3D Pen — Full Essay</h2>
+            <p>
+              I want <span style="color:#ff4d00">to give away</span> my 3D pen. 
+              My parents gave it to me as a birthday present last year. 
+              I am a huge fan of Sanago, and I recently got a brand-new <span style="color:#ff4d00">New Sanago Pen</span>, 
+              so I don't need my old one anymore. 
+              The size is small, and the color is white. 
+              It is very light, smooth, and easy <span style="color:#ff4d00">to use</span>. 
+              Also, it comes with many colorful filaments <span style="color:#ff4d00">to make</span> cool shapes. 
+              I think <span style="color:#ff4d00">(that) it is a wonderful gift</span> for beginners who want <span style="color:#ff4d00">to start</span> making 3D art.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
